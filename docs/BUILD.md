@@ -29,7 +29,7 @@ cat > .repo/local_manifests/ch6n.xml <<'X'
 <manifest>
   <remove-project name="kernel/common" />
   <remote name="ch6n" fetch="https://github.com/" />
-  <project path="common" name="<owner>/android_kernel_tecno_CH6n" remote="ch6n"
+  <project path="common" name="mmetem55/android_kernel_tecno_CH6n" remote="ch6n"
            revision="android17-6.18" clone-depth="1" />
 </manifest>
 X
@@ -54,9 +54,9 @@ tools/bazel run   --config=fast //common/ch6n:ch6n_dist -- --destdir=out/ch6n/di
 | `//common/ch6n:ch6n_lk_kernel` | `Image.gz` that the MediaTek bootloader boots, and `System.map` |
 | `//common/ch6n:ch6n_dist` | what the LineageOS build installs: `Image.gz`, `dtb.img`, `dtbo.img`, every `.ko` (including `libarc4.ko` through `ch6n_libarc4`), `system_dlkm.modules.load` |
 
-One module on its own: `tools/bazel build --config=fast //common/ch6n/modules:<name>`. For a build that keeps the
-non-listed KMI symbols and skips the KMI check, which is what the device uses, add `--notrim
---nokmi_symbol_list_violations_check`.
+One module on its own: `tools/bazel build --config=fast //common/ch6n/modules:<name>`. The build has no `kmi_symbol_list`
+and no symbol trimming (`CONFIG_TRIM_UNUSED_KSYMS` is off), so `--notrim` and `--nokmi_symbol_list_violations_check` are
+not needed.
 
 ## LineageOS
 
