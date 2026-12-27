@@ -1,0 +1,123 @@
+module	ko	source	in_group	lists	dirs
+8250_mtk	8250_mtk.ko	in-tree	yes		
+arm_dsu_pmu	arm_dsu_pmu.ko	in-tree	yes	boot,recovery,vendor	
+bt_drv	bt_drv.ko	ddk	yes	boot,recovery,vendor	bt_drv
+cfg80211	cfg80211.ko	in-tree	yes	boot,recovery,vendor	
+cqhci	cqhci.ko	in-tree	yes	boot,recovery	
+drm_display_helper	drm_display_helper.ko	in-tree	yes	boot,recovery,vendor	
+drm_dma_helper	drm_dma_helper.ko	in-tree	yes	boot,recovery,vendor	
+flashlight	flashlight.ko	ddk	yes	boot,recovery,vendor	flashlight
+flashlights-aw36515	flashlights-aw36515.ko	ddk	no	boot,vendor	flashlight_aw36515
+fmradio_drv	fmradio_drv.ko	ddk	yes	boot,recovery,vendor	fmradio_drv
+freezenet	freezenet.ko	ddk	yes	boot,recovery,vendor	freezenet
+gps_drv	gps_drv.ko	ddk	yes	boot,recovery,vendor	gps_drv
+i2c-dev	i2c-dev.ko	in-tree	yes	boot,recovery,vendor	
+industrialio-triggered-buffer	industrialio-triggered-buffer.ko	in-tree	yes	vendor	
+kfifo_buf	kfifo_buf.ko	in-tree	yes	boot,recovery,vendor	
+libarc4	libarc4.ko	gki	no	boot,recovery,vendor	
+mac80211	mac80211.ko	in-tree	yes	boot,recovery,vendor	
+mfd_mt6358	mfd_mt6358.ko	ddk	yes	boot,recovery	mfd_mt6358
+mmc_hsq	mmc_hsq.ko	in-tree	yes	boot,recovery	
+mt6358_regulator	mt6358_regulator.ko	ddk	yes	boot,recovery	mt6358_regulator
+mt6577_auxadc	mt6577_auxadc.ko	ddk	yes	boot,recovery	mt6577_auxadc
+mtk-eint	mtk-eint.ko	in-tree	yes		
+mtk-sd	mtk-sd.ko	ddk	yes	boot,recovery	mtk_sd
+mtk-uart-apdma	mtk-uart-apdma.ko	in-tree	yes		
+mtk_8250	mtk_8250.ko	ddk	yes	boot,recovery	mtk_8250
+mtk_8250_dma	mtk_8250_dma.ko	ddk	yes	boot,recovery,vendor	mtk_8250_dma
+mtk_accdet	mtk_accdet.ko	ddk	yes	boot,recovery,vendor	mtk_accdet
+mtk_atf	mtk_atf.ko	ddk	yes	boot,recovery	mtk_atf
+mtk_blocktag	mtk_blocktag.ko	ddk	yes	boot,recovery,vendor	mtk_blocktag
+mtk_boot	mtk_boot.ko	ddk	yes	boot,recovery	mtk_boot
+mtk_boot_reason	mtk_boot_reason.ko	ddk	yes	boot,recovery,vendor	mtk_boot_reason
+mtk_btif	mtk_btif.ko	ddk	yes	boot,recovery,vendor	mtk_btif
+mtk_cache_v8	mtk_cache_v8.ko	ddk	yes	boot,recovery,vendor	mtk_cache_v8
+mtk_cam_cal	mtk_cam_cal.ko	ddk	yes	boot,recovery,vendor	mtk_cam_cal
+mtk_cameraisp	mtk_cameraisp.ko	ddk	yes	boot,recovery,vendor	mtk_cameraisp
+mtk_ccu	mtk_ccu.ko	ddk	yes	boot,recovery,vendor	mtk_ccu
+mtk_chip	mtk_chip.ko	ddk	yes	boot,recovery,vendor	mtk_chip
+mtk_cirq	mtk_cirq.ko	ddk	yes	boot,recovery,vendor	mtk_cirq
+mtk_clocksource	mtk_clocksource.ko	ddk	yes	boot,recovery,vendor	mtk_clocksource
+mtk_cmo	mtk_cmo.ko	ddk	yes	boot,recovery,vendor	mtk_cmo
+mtk_conn_md	mtk_conn_md.ko	ddk	yes	boot,recovery	mtk_conn_md
+mtk_connectivity	mtk_connectivity.ko	ddk	yes	boot,recovery,vendor	mtk_connectivity
+mtk_cpuhotplug	mtk_cpuhotplug.ko	ddk	yes	boot,recovery,vendor	mtk_cpuhotplug
+mtk_cpuidle	mtk_cpuidle.ko	ddk	yes	boot,recovery,vendor	mtk_cpuidle
+mtk_cpuidle_acao	mtk_cpuidle_acao.ko	ddk	yes	boot,recovery,vendor	mtk_cpuidle_acao
+mtk_cpuidle_gov	mtk_cpuidle_gov.ko	ddk	yes	boot,recovery,vendor	mtk_cpuidle_gov
+mtk_cqdma	mtk_cqdma.ko	ddk	yes	boot,recovery,vendor	mtk_cqdma
+mtk_dcm	mtk_dcm.ko	ddk	yes	boot,recovery	mtk_dcm
+mtk_devapc	mtk_devapc.ko	ddk	yes	boot,recovery,vendor	mtk_devapc
+mtk_devinfo	mtk_devinfo.ko	ddk	yes	boot,recovery	mtk_devinfo
+mtk_drcc	mtk_drcc.ko	ddk	yes	boot,recovery,vendor	mtk_drcc
+mtk_dual_role	mtk_dual_role.ko	ddk	yes	boot,recovery	mtk_dual_role
+mtk_dvfsrc	mtk_dvfsrc.ko	ddk	yes	boot,recovery,vendor	mtk_dvfsrc
+mtk_ext_gic	mtk_ext_gic.ko	ddk	yes	boot,recovery	mtk_ext_gic
+mtk_extcon_usb	mtk_extcon_usb.ko	ddk	yes		mtk_extcon_usb
+mtk_i2c	mtk_i2c.ko	ddk	yes	boot,recovery,vendor	mtk_i2c
+mtk_imgsensor	mtk_imgsensor.ko	ddk	yes	boot,recovery,vendor	mtk_imgsensor
+mtk_io_boost	mtk_io_boost.ko	ddk	yes	boot,recovery,vendor	mtk_io_boost
+mtk_irq_sysirq	mtk_irq_sysirq.ko	ddk	yes	boot,recovery,vendor	mtk_irq_sysirq
+mtk_jpeg	mtk_jpeg.ko	ddk	yes	boot,recovery,vendor	mtk_jpeg
+mtk_lcm	mtk_lcm.ko	ddk	yes	boot,recovery	mtk_lcm
+mtk_leakage	mtk_leakage.ko	ddk	yes	boot,recovery	mtk_leakage
+mtk_leds	mtk_leds.ko	ddk	yes	boot,recovery	mtk_leds
+mtk_lens	mtk_lens.ko	ddk	yes	boot,recovery,vendor	mtk_lens
+mtk_masp	mtk_masp.ko	ddk	yes	boot,recovery,vendor	mtk_masp
+mtk_mcdi	mtk_mcdi.ko	ddk	yes	boot,recovery,vendor	mtk_mcdi
+mtk_met_drv	mtk_met_drv.ko	ddk	yes	boot,recovery	mtk_met_drv
+mtk_mlog	mtk_mlog.ko	ddk	yes	boot,recovery,vendor	mtk_mlog
+mtk_msdc	mtk_msdc.ko	ddk	yes		mtk_msdc
+mtk_mtprintk	mtk_mtprintk.ko	ddk	yes	boot,recovery,vendor	mtk_mtprintk
+mtk_mtprof	mtk_mtprof.ko	ddk	yes	boot,recovery,vendor	mtk_mtprof
+mtk_nanohub	mtk_nanohub.ko	ddk	yes	boot,recovery,vendor	mtk_nanohub
+mtk_nfc	mtk_nfc.ko	ddk	yes	boot,recovery,vendor	mtk_nfc
+mtk_partition	mtk_partition.ko	ddk	yes	boot,recovery,vendor	mtk_partition
+mtk_pidmap	mtk_pidmap.ko	ddk	yes	boot,recovery,vendor	mtk_pidmap
+mtk_platform	mtk_platform.ko	ddk	yes	boot,recovery	clk_mt6768,mt635x_auxadc,mtk_aee,mtk_battery_v3,mtk_c2k_usb,mtk_ccci_util,mtk_ccmni,mtk_charger,mtk_clkbuf,mtk_cm_mgr,mtk_cmdq,mtk_cmdq_helper,mtk_cmdq_mbox,mtk_cpufreq,mtk_debug_latch,mtk_devfreq,mtk_dfd,mtk_dramc,mtk_eccci,mtk_eem,mtk_emi,mtk_ext_disp,mtk_freqhopping,mtk_ged,mtk_geniezone,mtk_gpu_hal,mtk_gud,mtk_ion,mtk_kpd,mtk_log_store,mtk_m4u,mtk_mali,mtk_mdp,mtk_mdpm,mtk_memory_amms,mtk_memory_ssmr,mtk_mmdvfs,mtk_mmp,mtk_mrdump,mtk_pbm,mtk_perf,mtk_performance,mtk_platform,mtk_pmic_keys,mtk_pmic_wrap,mtk_power_gs,mtk_ppm,mtk_pwr_mt6768,mtk_scp,mtk_smi,mtk_smi_drv,mtk_spm,mtk_sspm,mtk_tee_sanity,mtk_thermal,mtk_timer,mtk_trusted_mem,mtk_upower,mtk_usb20,mtk_video,pmic_mt6358
+mtk_pwm	mtk_pwm.ko	ddk	yes	boot,recovery	mtk_pwm
+mtk_ram_console	mtk_ram_console.ko	ddk	yes	boot,recovery	mtk_ram_console
+mtk_rng	mtk_rng.ko	ddk	yes	boot,recovery,vendor	mtk_rng
+mtk_rps	mtk_rps.ko	ddk	yes	boot,recovery	mtk_rps
+mtk_rtc	mtk_rtc.ko	ddk	yes	boot,recovery,vendor	mtk_rtc
+mtk_sched	mtk_sched.ko	ddk	yes	boot,recovery	mtk_sched,mtk_task_turbo
+mtk_sensors_hub	mtk_sensors_hub.ko	ddk	yes	boot,recovery,vendor	mtk_sensors_hub
+mtk_snd_common	mtk_snd_common.ko	ddk	yes	boot,recovery,vendor	mtk_snd_common
+mtk_snd_mt6358	mtk_snd_mt6358.ko	ddk	yes	boot,recovery,vendor	mtk_snd_mt6358
+mtk_snd_mt6768	mtk_snd_mt6768.ko	ddk	yes	boot,recovery,vendor	mtk_snd_mt6768
+mtk_spi	mtk_spi.ko	ddk	yes	boot,recovery,vendor	mtk_spi
+mtk_spi_slave	mtk_spi_slave.ko	ddk	yes	boot,recovery	mtk_spi_slave
+mtk_switch	mtk_switch.ko	ddk	yes	boot,recovery,vendor	mtk_switch
+mtk_sync	mtk_sync.ko	ddk	yes	boot,recovery	mtk_sync
+mtk_systracker	mtk_systracker.ko	ddk	yes	boot,recovery,vendor	mtk_systracker
+mtk_timer_aee	mtk_timer_aee.ko	ddk	yes	boot,recovery,vendor	mtk_timer_aee
+mtk_touch	mtk_touch.ko	ddk	yes	boot,recovery,vendor	mtk_touch
+mtk_udi	mtk_udi.ko	ddk	yes	boot,recovery	mtk_udi
+mtk_usb_boost	mtk_usb_boost.ko	ddk	yes	boot,recovery,vendor	mtk_usb_boost
+mtk_vcodec	mtk_vcodec.ko	ddk	yes	boot,recovery,vendor	mtk_vcodec,mtk_vcu
+mtk_vibrator	mtk_vibrator.ko	ddk	yes	boot,recovery,vendor	mtk_vibrator
+mtk_videobuf	mtk_videobuf.ko	ddk	yes	boot,recovery,vendor	mtk_videobuf
+mtk_watchdog	mtk_watchdog.ko	ddk	yes	boot,recovery,vendor	mtk_watchdog
+mtk_wdt	mtk_wdt.ko	in-tree	yes		
+mtk_zone_movable_cma	mtk_zone_movable_cma.ko	ddk	yes	boot,recovery	mtk_zone_movable_cma
+phy-generic	phy-generic.ko	in-tree	yes	boot,recovery	
+phy-mtk-tphy	phy-mtk-tphy.ko	in-tree	yes	boot	
+pinctrl-mtk-common-v2	pinctrl-mtk-common-v2.ko	in-tree	yes		
+pinctrl-paris	pinctrl-paris.ko	in-tree	yes		
+pinctrl_mt6768	pinctrl_mt6768.ko	ddk	yes	boot,recovery	pinctrl_mt6768
+pm_qos_compat	pm_qos_compat.ko	ddk	yes	boot,recovery	pm_qos_compat
+reboot-mode	reboot-mode.ko	in-tree	yes	boot,recovery,vendor	
+reset-ti-syscon	reset-ti-syscon.ko	in-tree	yes	boot,recovery,vendor	
+rfkill	rfkill.ko	in-tree	yes	boot,recovery,vendor	
+rtc_mt6358	rtc_mt6358.ko	ddk	yes	boot,recovery,vendor	rtc_mt6358
+rumba_s4h	rumba_s4h.ko	ddk	yes	boot,recovery,vendor	rumba_s4h
+syscon-reboot-mode	syscon-reboot-mode.ko	in-tree	yes	boot,recovery,vendor	
+thermal-generic-adc	thermal-generic-adc.ko	in-tree	yes	boot,recovery,vendor	
+tnek	tnek.ko	ddk	yes	boot,recovery,vendor	tnek
+tran_f2fs	tran_f2fs.ko	ddk	yes	boot,recovery	tran_f2fs
+tran_fp	tran_fp.ko	ddk	yes	boot,recovery,vendor	tran_fp
+tran_iomanager	tran_iomanager.ko	ddk	yes	boot,recovery,vendor	tran_iomanager
+tranlog	tranlog.ko	ddk	yes	boot,recovery	tranlog
+wlan_drv_gen4m	wlan_drv_gen4m.ko	ddk	yes	boot,recovery,vendor	wlan_drv_gen4m
+wmt_chrdev_wifi	wmt_chrdev_wifi.ko	ddk	yes	boot,recovery,vendor	wmt_chrdev_wifi
+wmt_drv	wmt_drv.ko	ddk	yes	boot,recovery,vendor	wmt_drv

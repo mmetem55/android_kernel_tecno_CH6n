@@ -1,0 +1,213 @@
+# SPDX-License-Identifier: GPL-2.0
+# SPDX-FileCopyrightText: 2026 CH6n port
+load("@rules_pkg//pkg:install.bzl", "pkg_install")
+load("@rules_pkg//pkg:mappings.bzl", "pkg_files", "strip_prefix")
+load("//common:bazel/modules.bzl", "get_gki_modules_list", "get_kunit_modules_list")
+load(
+    "//build/kernel/kleaf:kernel.bzl",
+    "dtbo_image",
+    "kernel_build",
+    "kernel_compile_commands",
+    "kernel_images",
+    "kernel_modules_install",
+)
+load("//build/kernel/kleaf:constants.bzl", "DEFAULT_GKI_OUTS")
+
+package(default_visibility = ["//visibility:public"])
+
+_CH6N_IN_TREE_MODULES = [
+    "8250_mtk.ko",
+    "arm_dsu_pmu.ko",
+    "cfg80211.ko",
+    "cqhci.ko",
+    "drm_display_helper.ko",
+    "drm_dma_helper.ko",
+    "i2c-dev.ko",
+    "industrialio-triggered-buffer.ko",
+    "kfifo_buf.ko",
+    "mac80211.ko",
+    "mmc_hsq.ko",
+    "mtk-eint.ko",
+    "mtk-uart-apdma.ko",
+    "mtk_wdt.ko",
+    "phy-generic.ko",
+    "phy-mtk-tphy.ko",
+    "pinctrl-mtk-common-v2.ko",
+    "pinctrl-paris.ko",
+    "reboot-mode.ko",
+    "rfkill.ko",
+    "reset-ti-syscon.ko",
+    "syscon-reboot-mode.ko",
+    "thermal-generic-adc.ko",
+]
+
+# The kernel of the device: the unmodified android17-6.18 sources built with arch/arm64/configs/ch6n_defconfig (gki_defconfig
+# plus the device config). It is not the GKI binary, so it has no kmi_symbol_list; the vendor modules are built against it.
+kernel_build(
+    name = "ch6n",
+    srcs = ["//common:kernel_aarch64_sources"],
+    outs = DEFAULT_GKI_OUTS + [
+        "arch/arm64/boot/dts/mediatek/ch6n.dtb",
+        "arch/arm64/boot/dts/mediatek/ch6n-overlay.dtbo",
+    ],
+    arch = "arm64",
+    ddk_module_headers = ["//common:all_headers_aarch64"],
+    defconfig = "//common:arch/arm64/configs/ch6n_defconfig",
+    kconfig_ext = "Kconfig.ext",
+    kcflags = [
+        "-Wno-error=missing-prototypes",
+        "-Wno-error=missing-declarations",
+    ],
+    trim_nonlisted_kmi = False,
+    make_goals = [
+        "Image",
+        "Image.lz4",
+        "Image.lzma",
+        "Image.gz",
+        "Image.zst",
+        "modules",
+        "mediatek/ch6n.dtb",
+        "mediatek/ch6n-overlay.dtbo",
+    ],
+    makefile = "//common:Makefile",
+    module_implicit_outs = get_gki_modules_list("arm64") + get_kunit_modules_list("arm64"),
+    module_outs = _CH6N_IN_TREE_MODULES,
+    collect_unstripped_modules = True,
+    strip_modules = True,
+)
+kernel_modules_install(
+    name = "ch6n_modules_install",
+    kernel_build = ":ch6n",
+    kernel_modules = ["//common/ch6n/modules:ch6n_modules"],
+)
+
+# Module loading on this device (see ../docs/MODULES.md):
+#   first stage  - vendor_boot ramdisk /lib/modules, read by first-stage init: vendor_boot.modules.load (+ .recovery)
+#   second stage - /vendor_dlkm/lib/modules, loaded by init.mt6768.modules.rc of the device tree: vendor_dlkm.modules.load
+# ch6n_images stages the first set (initramfs.img carries /lib/modules, modules.dep, modules.load[.recovery]).
+kernel_images(
+    name = "ch6n_images",
+    build_initramfs = True,
+    kernel_build = ":ch6n",
+    kernel_modules_install = ":ch6n_modules_install",
+    modules_list = "vendor_boot.modules.load",
+    modules_recovery_list = "vendor_boot.modules.load.recovery",
+)
+
+dtbo_image(
+    name = "ch6n_dtbo",
+    srcs = [":ch6n/ch6n-overlay.dtbo"],
+)
+
+kernel_compile_commands(
+    name = "ch6n_compile_commands",
+    deps = [
+        ":ch6n",
+        "//common/ch6n/modules:ch6n_modules",
+    ],
+)
+
+# ---------------------------------------------------------------------------
+# LineageOS integration (vendor/lineage/build/tasks/kernel.mk, "kernel platform" mode)
+#
+# BoardConfig.mk sets TARGET_KERNEL_PLATFORM_TARGET := ch6n, so the Lineage build runs
+#   ./tools/bazel run //common/ch6n:ch6n_dist -- --destdir=<KERNEL_OUT>
+# and installs Image.gz, dtbo.img, ch6n.dtb and the *.ko files (flat) from there.
+# ---------------------------------------------------------------------------
+
+# Image.gz as the MediaTek bootloader needs it, and the matching System.map. The bootloader (LK) scans the end of
+# the decompressed kernel backwards for the FDT magic (d0 0d fe ed) and takes the first hit as an appended dtb.
+# The 6.18 Image contains __dtb_empty_root, so LK would boot with that empty tree. The magic is broken in this copy;
+# the kernel never reads it because the boot image carries the real dtb. The GKI target itself stays untouched.
+genrule(
+    name = "ch6n_lk_kernel",
+    srcs = [":ch6n"],
+    outs = [
+        "lk/Image.gz",
+        "lk/System.map",
+    ],
+    cmd = """
+        for f in $(locations :ch6n); do
+            case $$f in
+                */Image.gz) python3 - $$f $(location lk/Image.gz) <<'EOF'
+import gzip, re, sys
+img = bytearray(gzip.decompress(open(sys.argv[1], 'rb').read()))
+for m in list(re.finditer(b'\\xd0\\x0d\\xfe\\xed', img)):
+    img[m.start() + 3] = 0xee
+assert not re.search(b'\\xd0\\x0d\\xfe\\xed', img)
+raw = gzip.compress(bytes(img), 9, mtime=0)
+assert len(raw) > 1000000 and gzip.decompress(raw) == bytes(img), 'kernel compression failed'
+assert not re.search(b'\\xd0\\x0d\\xfe\\xed', raw)
+open(sys.argv[2], 'wb').write(raw)
+EOF
+                ;;
+                */System.map) cp $$f $(location lk/System.map) ;;
+            esac
+        done
+    """,
+)
+
+# libarc4 is a GKI module (system_dlkm), but mac80211 of the vendor stage depends on it, so the vendor ramdisk carries it too
+filegroup(
+    name = "ch6n_libarc4",
+    srcs = [":ch6n"],
+    output_group = "lib/crypto/libarc4.ko",
+)
+
+# the GKI modules: they go to system_dlkm, all other modules of the dist to vendor
+genrule(
+    name = "ch6n_system_dlkm_modules_load",
+    srcs = ["//common:gki_system_dlkm_modules_arm64"],
+    outs = ["system_dlkm.modules.load"],
+    cmd = "grep . $< > $@",
+)
+
+
+# kernel.mk copies dtb.img of the dist as it is, before it looks at ch6n.dtb. The stock bootloader wants the dtb
+# in a dt table (magic d7b7ab1e, the dtbo.img format) and does not start the kernel with a bare FDT.
+dtbo_image(
+    name = "ch6n_dtb",
+    srcs = [":ch6n/ch6n.dtb"],
+    out = "ch6n_dtb/dtb.img",
+    opts = ["--page_size=2048"],
+    tool = "mkdtboimg",
+)
+
+pkg_files(
+    name = "ch6n_dist_files",
+    srcs = [
+        ":ch6n",
+        ":ch6n_dtb",
+        ":ch6n_dtbo",
+        ":ch6n_lk_kernel",
+        ":ch6n_libarc4",
+        ":ch6n_modules_install",
+        ":ch6n_system_dlkm_modules_load",
+    ],
+    # Image.gz and System.map come from ch6n_lk_kernel (the copy the bootloader can boot)
+    excludes = [
+        ":ch6n/Image.gz",
+        ":ch6n/System.map",
+    ],
+    strip_prefix = strip_prefix.files_only(),
+    visibility = ["//visibility:private"],
+)
+
+pkg_install(
+    name = "ch6n_dist",
+    srcs = [":ch6n_dist_files"],
+    destdir = "out/ch6n/dist",
+)
+
+pkg_files(
+    name = "ch6n_uapi_headers_dist_files",
+    srcs = ["//common:kernel_aarch64_uapi_headers"],
+    strip_prefix = strip_prefix.files_only(),
+    visibility = ["//visibility:private"],
+)
+
+pkg_install(
+    name = "ch6n_uapi_headers_dist",
+    srcs = [":ch6n_uapi_headers_dist_files"],
+    destdir = "out/ch6n/dist",
+)

@@ -1,0 +1,3 @@
+The drivers in this directory are licensed under the GNU General Public License, version 2
+(SPDX: GPL-2.0), as the kernel they are built against. Files with a dual GPL-2.0/BSD notice keep it.
+See ../../COPYING and ../../LICENSES/.

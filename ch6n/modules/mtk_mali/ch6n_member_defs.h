@@ -1,0 +1,22 @@
+/* SPDX-License-Identifier: GPL-2.0 */
+/* Options of the former module mtk_mali, now part of mtk_platform. */
+#ifndef _CH6N_MEMBER_DEFS_MTK_MALI_H
+#define _CH6N_MEMBER_DEFS_MTK_MALI_H
+#define MALI_CUSTOMER_RELEASE 1
+#define MALI_USE_CSF 0
+#define MALI_KERNEL_TEST_API 0
+#define MALI_UNIT_TEST 0
+#define MALI_COVERAGE 0
+#define MALI_RELEASE_NAME "r32p1-00bet5"
+#define MALI_JIT_PRESSURE_LIMIT_BASE 1
+#define MALI_INCREMENTAL_RENDERING 0
+#define MALI_KBASE_BUILD 1
+#define CONFIG_GPU_TRACEPOINTS 1
+#define CONFIG_MALI_MIDGARD 1
+#define CONFIG_MALI_PLATFORM_THIRDPARTY 1
+#define CONFIG_MALI_DEBUG 1
+#define CONFIG_MALI_MIDGARD_DVFS 1
+#define CONFIG_PROC_FS 1
+#define ENABLE_MTK_MEMINFO 1
+#define ENABLE_COMMON_DVFS 1
+#endif
